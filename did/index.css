@@ -1,0 +1,148 @@
+.w-layout-vflex {
+  flex-direction: column;
+  align-items: flex-start;
+  display: flex;
+}
+
+.w-layout-hflex {
+  flex-direction: row;
+  align-items: flex-start;
+  display: flex;
+}
+
+.div-block {
+  width: 320px;
+  aspect-ratio: auto;
+  object-fit: fill;
+}
+
+.heading {
+  color: #fff;
+  text-align: center;
+  background-color: rgba(146, 146, 146, 0);
+}
+
+.paragraph {
+  color: #fff;
+  text-align: center;
+}
+
+.body-main {
+  max-width: 400px !important;
+  aspect-ratio: auto;
+  color: #ffffff;
+  text-align: center;
+  object-fit: fill;
+  background-color: #444;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.body-main-2 {
+  max-width: 350px !important;
+  aspect-ratio: auto;
+  color: #ffffff;
+  text-align: center;
+  object-fit: fill;
+  background-color: #444;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  overflow: hidden;
+}
+
+.body {
+  aspect-ratio: auto;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  min-height: 100vh;
+}
+
+.image {
+  background-color: #444;
+  position: relative;
+}
+
+.paragraph-2 {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.paragraph-3 {
+  color: #fff;
+}
+
+.bold-text {
+  object-fit: contain;
+}
+
+.flex-block {
+  width: 150px;
+  text-align: center;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 20px;
+  position: static;
+}
+
+.flex-block-2 {
+  align-items: center;
+}
+
+.flex-block-3 {
+  align-items: center;
+  margin-top: 20px;
+}
+
+.image-2 {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.image-3 {
+  width: 129px;
+  height: 129px;
+  aspect-ratio: auto;
+  object-fit: fill;
+  border-radius: 100%;
+  position: absolute;
+  top: 89px;
+}
+
+.heading-2 {
+  color: #fff;
+  margin-top: 40px;
+  font-size: 20px;
+}
+
+.list-item,
+.list-item-2,
+.list-item-3 {
+  color: #fff;
+  text-align: left;
+}
+
+.paragraph-4 {
+  color: #fff;
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.paragraph-5 {
+  color: #fff;
+  margin-bottom: 20px;
+  font-size: 15px;
+  font-weight: 700;
+}

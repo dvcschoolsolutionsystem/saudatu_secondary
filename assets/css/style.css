@@ -1,0 +1,311 @@
+body {
+    font-family: 'Poppins', sans-serif !important;
+    color: #310405 !important;
+}
+
+h1 {
+    font-weight: 600 !important;
+}
+h2 {
+    font-weight: 600 !important;
+}
+
+p{
+    margin-bottom: 0 !important;
+}
+
+.panel-body{
+    margin-bottom: 1.5rem;
+}
+
+.form-group{
+    margin-bottom: 1.5rem;
+}
+
+.btn-pink{
+    background-color: #d44b4e !important;
+    color: #fff !important;
+    border: none !important;
+    padding: .5rem 1rem !important;
+    border-radius: 5px !important;
+    font-weight: 600 !important;
+    transition: .3s !important;
+}
+
+.btn span.icon svg{
+    width: 1.1rem !important;
+    height: 1.1rem !important;
+    margin-right: .5rem !important;
+    color: #fff;
+}
+
+#super-box {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: white;
+    position: relative;
+}
+
+.icon svg{
+    color: #310405;
+    transition: .3s;
+}
+
+#super-box nav,
+#super-box section.viewbox {
+    min-height: 100vh;
+    transition: .3s;
+    overflow: hidden;
+}
+
+#super-box nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0rem 1.5rem 7rem;
+    gap: 24px;
+    background: #F7F7F7;
+    width: 250px;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    overflow-y: scroll;
+    max-height: 100vh;
+}
+
+#super-box nav .logo {
+    display: flex;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+#super-box nav .nav-box {
+    width: 100%;
+}
+
+#super-box nav .nav-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#super-box nav .nav-box .nav-item a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .7rem 1rem;
+    border-radius: 8px;
+    color: #867374;
+    font-weight: 500;
+    text-decoration: none;
+    transition: .3s;
+    width: 100%;
+    margin-bottom: .8rem;
+    font-size: .9rem;
+}
+
+#super-box nav .nav-box .nav-item a:hover,
+#super-box nav .nav-box .nav-item a.active {
+    background: #d44b4e;
+    color: white;
+}
+#super-box nav .nav-box .nav-item a:hover span.icon svg,
+#super-box nav .nav-box .nav-item a.active span.icon svg{
+    color: #fff;
+}
+
+#super-box .viewbox {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+}
+
+.viewbox .viewbox-nav,
+.viewbox .viewbox-content {
+    padding: .7rem 1.5rem;
+}
+
+.viewbox .viewbox-nav {
+    display: flex;
+    align-items: center;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#sidebarBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 1.5rem;
+    background-color: #fff;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+    padding: .5rem;
+    display: none;
+}
+
+#sidebarBtn:hover{
+    background-color: #ece8e8;
+}
+
+.viewbox .viewbox-nav h1{
+    margin-right: auto;
+}
+
+.viewbox .viewbox-nav .profile-bar {
+    display: flex;
+    align-content: center;
+}
+
+.viewbox .viewbox-nav .profile-bar .content p {
+    margin-bottom: .3rem;
+    font-weight: 600;
+}
+
+.viewbox .viewbox-nav .profile-bar .content span {
+    font-size: .7rem !important;
+    background: #6D55FF !important;
+    border-radius: 5px;
+}
+
+.viewbox .viewbox-nav .profile-bar .image {
+    width: 40px;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto 0;
+    margin-right: 1.5rem;
+}
+
+.viewbox .viewbox-nav .profile-bar .image img{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto;
+}
+
+
+#droppy .dropdown-menu li a{
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    transition: .3s;
+}
+#droppy .dropdown-menu li a svg{
+    width: 1.1rem;
+    height: 1.1rem;
+    display: block;
+    margin-right: .7rem;
+}
+#droppy .dropdown-menu li a:hover{
+    background-color: #d44b4e;
+    color: #fff;
+}
+#droppy .dropdown-menu li a:hover svg{
+    color: #fff;
+}
+
+#droppy .profile-bar::after{
+    opacity: 0;
+    display: none;
+}
+
+.viewbox .viewbox-content {
+    padding-top: 3rem;
+    max-width: 1200px;
+}
+
+.viewbox .viewbox-content section{
+    margin-bottom: 2rem;
+}
+
+
+.student-cards{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.student-cards .card {
+    padding: 1.5rem 2rem;
+    border-radius: 1rem;
+    background: #F7F7F7;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1rem;
+    border: none;
+    width: 100%;
+    max-width: 250px;
+}
+
+.student-cards .card h2 {
+    margin-bottom: .7rem;
+    font-size: 2.4rem;
+}
+
+.student-cards .card p {
+    letter-spacing: -0.02em;
+    color: #867374;
+    font-weight: 500;
+}
+.student-cards .card .icon{
+    margin-bottom: 1.5rem;
+}
+.student-cards .card .icon svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+.table-box {
+    padding: 24px 32px;
+    gap: 16px;
+    background: #F7F7F7;
+    border-radius: 16px;
+    width: 100%;
+    overflow-x: scroll;
+}
+
+.table-box .container{
+    min-width: 800px;
+}
+
+.general-announcements h2{
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.table>:not(:last-child)>:last-child>* {
+    border-bottom-color: inherit !important;
+}
+
+.table>:not(caption)>*>* {
+    padding: 1rem !important;
+    font-size: .9rem;
+}
+
+@media (max-width: 768px){
+    #sidebarBtn{
+        display: block;
+    }
+    #super-box nav{
+        width: 300px;
+        transform: translateX(-100%);
+    }
+    #super-box .viewbox{
+        width: 100%;
+        margin-left: 0px;
+    }
+    #super-box nav.active{
+        transform: translateX(0%);
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.05);
+    }
+}

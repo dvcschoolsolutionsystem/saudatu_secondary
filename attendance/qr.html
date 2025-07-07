@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate QR Code with jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+</head>
+<body>
+    <div id="qrcode"></div>
+
+    <script>
+        $(document).ready(function () {
+            // Your QR code content
+            var qrCodeContent = "https://example.com";
+
+            // Generate the QR code
+            var qrcode = new QRCode(document.getElementById("qrcode"), {
+                text: qrCodeContent,
+                width: 128,
+                height: 128,
+            });
+        });
+    </script>
+</body>
+</html>
