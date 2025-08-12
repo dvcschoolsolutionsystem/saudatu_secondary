@@ -91,7 +91,7 @@ class Auth
         }
 
         $classAverage = count($totalScores) > 0 ? array_sum($totalScores) / count($totalScores) : 0;
-        return round($classAverage,2);
+        return round($classAverage, 2);
 
 
 
@@ -138,7 +138,6 @@ class Auth
                 $sn = $conn->insert_id;
             }
         }
-
     }
 
 
@@ -163,8 +162,6 @@ class Auth
             VALUES ('$skill_sn','$student_id','$skill','$score','$session','$term','$skill_type') ");
             echo 1;
         }
-
-
     }
 
 
@@ -1570,179 +1567,67 @@ class Auth
     }
     function Grade($score, $class, $exam_type)
     {
+        $score = (float) trim($score);
         $type = $this->select14('type', 'class', 'sn', $class);
-        $color = "#03f";
+
+        // Initialize default values
+        $grade = "F";
+        $remark = "Fail/Ungraded";
+        $remark1 = "Poor result, you need to sit up.";
+        $remark2 = "This result is not encouraging, you need to sit up.";
+        $remark3 = "Poor, you need to sit up.";
+        $principal_remark = "Serious concern. The performance calls for urgent intervention.";
+        $color = "#FFF1EC";
+
+        // echo "DEBUG: Score is $score<br>";
         if ($exam_type == "total") {
-            if ($type == "senior") {
-                if ($score >= 90) {
-                    $grade = "A1";
-                    $grade = "A";
-                    $remark = "Outstanding";
-                    $remark1 = "A brilliant performance, keep it up.";
-                    $remark2 = "An excellent result, keep it up.";
-                    $remark3 = "An outstanding performance, keep it up.";
-                    $principal_remark = "Exceptional achievement! Your hard work and discipline are commendable. Keep soaring high. Dear parent, thank you for your support—it clearly reflects in this outstanding performance.";
-                } elseif ($score >= 80) {
-                    $grade = "B2";
-                    $grade = "A";
-                    $remark = "Excellent";
-                    $remark1 = "Good result, you can do better.";
-                    $remark2 = "Good result, work harder next time.";
-                    $remark3 = "Good result, you can still improve.";
-                    $principal_remark = "Fantastic performance! You’re on the right track. With continued effort, even greater success awaits. Parents, let’s continue to encourage and inspire this positive momentum at home.";
-                } elseif ($score >= 70) {
-                    $grade = "B3";
-                    $grade = "B";
-                    $remark = "Very Good";
-                    $remark1 = "Good result, you can do better.";
-                    $remark2 = "Good result, work harder next time.";
-                    $remark3 = "Good result, you can still improve.";
-                    $principal_remark = "Great job! There’s clear potential here. With a bit more focus, excellence is within reach. Parental support at this stage will go a long way in helping to unlock even greater achievement.";
-                } elseif ($score >= 60) {
-                    $grade = "C4";
-                    $grade = "C";
-                    $remark = "Good";
-                    $remark1 = "A fairly good result, work harder next term.";
-                    $remark2 = "Just fair, try more next term.";
-                    $remark3 = "Fair result, work harder next term.";
-                    $principal_remark = "Good effort! A solid foundation is being laid. Let’s work together—with some extra push from home and school, we can aim higher next term.";
-                } elseif ($score >= 50) {
-                    $grade = "C5";
-                    $grade = "D";
-                    $remark = "Pass";
-                    $remark1 = "A fairly good result, work harder next term.";
-                    $remark2 = "Just fair, try more next term.";
-                    $remark3 = "Fair result, work harder next term.";
-                    $principal_remark = "Room for improvement. This is a critical time to engage more intentionally. Parents, your partnership is key—together, we can identify the gaps and guide your child to better outcomes.";
-                } elseif ($score >= 40) {
-                    $grade = "C6";
-                    $grade = "E";
-                    $remark = "Low Pass";
-                    $remark1 = "A fairly good result, work harder next term.";
-                    $remark2 = "Just fair, try more next term.";
-                    $remark3 = "Fair result, work harder next term.";
-                    $principal_remark = "A wake-up call. Academic progress is below expectations. We strongly encourage the parent’s involvement at this point to help redirect energy, build confidence, and renew commitment to learning.";
-                }
-                //  elseif ($score >= 45) {
-                //     $grade = "D7";
-                //     $remark1 = "Fair result, you need to sit up.";
-                //     $remark2 = "Just fair, you need to improve on your performance.";
-                //     $remark3 = "Fair, you need to sit up and work harder.";
-                // } elseif ($score >= 40) {
-                //     $grade = "E8";
-                //     $remark1 = "Fair result, you need to sit up.";
-                //     $remark2 = "Just fair, you need to improve on your performance.";
-                //     $remark3 = "Fair, you need to sit up and work harder.";
-                // }
-                else {
-                    $grade = "F9";
-                    $grade = "F";
-                    $remark = "Fail/Ungraded";
-                    $remark1 = "Poor result, you need to sit up.";
-                    $remark2 = "This result is not encouraging, you need to sit up.";
-                    $remark3 = "Poor, you need to sit up.";
-                    $principal_remark = "Serious concern. The performance calls for urgent intervention. Dear parent, your child needs focused support and encouragement. Let us work together to create a recovery plan and reignite their academic journey.";
-                }
-            } else {
-                // if ($score >= 70) {
-                //     $grade = "A";
-                //     $remark1 = "A brilliant performance, keep it up.";
-                //     $remark2 = "An excellent result, keep it up.";
-                //     $remark3 = "An outstanding performance, keep it up.";
-                // } elseif ($score >= 60) {
-                //     $grade = "B";
-                //     $remark1 = "Good result, you can do better.";
-                //     $remark2 = "Good result, work harder next time.";
-                //     $remark3 = "Good result, you can still improve.";
-                // } elseif ($score >= 50) {
-                //     $grade = "C";
-                //     $remark1 = "A fairly good result, work harder next term.";
-                //     $remark2 = "Just fair, try more next term.";
-                //     $remark3 = "Fair result, work harder next term.";
-                // } elseif ($score >= 40) {
-                //     $grade = "D";
-                //     $remark1 = "Fair result, you need to sit up.";
-                //     $remark2 = "Just fair, you need to improve on your performance.";
-                //     $remark3 = "Fair, you need to sit up and work harder.";
-                // } else {
-                //     $grade = "E";
-                //     $remark1 = "Fair result, you need to sit up.";
-                //     $remark2 = "Just fair, you need to improve on your performance.";
-                //     $remark3 = "Fair, you need to sit up and work harder.";
-                // }
-
-
-                if ($score >= 90) {
-                    $grade = "A1";
-                    $grade = "A";
-                    $remark = "Outstanding";
-                    $remark1 = "A brilliant performance, keep it up.";
-                    $remark2 = "An excellent result, keep it up.";
-                    $remark3 = "An outstanding performance, keep it up.";
-                    $principal_remark = "Exceptional achievement! Your hard work and discipline are commendable. Keep soaring high. Dear parent, thank you for your support—it clearly reflects in this outstanding performance.";
-                } elseif ($score >= 80) {
-                    $grade = "B2";
-                    $grade = "A";
-                    $remark = "Excellent";
-                    $remark1 = "Good result, you can do better.";
-                    $remark2 = "Good result, work harder next time.";
-                    $remark3 = "Good result, you can still improve.";
-                    $principal_remark = "Fantastic performance! You’re on the right track. With continued effort, even greater success awaits. Parents, let’s continue to encourage and inspire this positive momentum at home.";
-                } elseif ($score >= 70) {
-                    $grade = "B3";
-                    $grade = "B";
-                    $remark = "Very Good";
-                    $remark1 = "Good result, you can do better.";
-                    $remark2 = "Good result, work harder next time.";
-                    $remark3 = "Good result, you can still improve.";
-                    $principal_remark = "Great job! There’s clear potential here. With a bit more focus, excellence is within reach. Parental support at this stage will go a long way in helping to unlock even greater achievement.";
-                } elseif ($score >= 60) {
-                    $grade = "C4";
-                    $grade = "C";
-                    $remark = "Good";
-                    $remark1 = "A fairly good result, work harder next term.";
-                    $remark2 = "Just fair, try more next term.";
-                    $remark3 = "Fair result, work harder next term.";
-                    $principal_remark = "Good effort! A solid foundation is being laid. Let’s work together—with some extra push from home and school, we can aim higher next term.";
-                } elseif ($score >= 50) {
-                    $grade = "C5";
-                    $grade = "D";
-                    $remark = "Pass";
-                    $remark1 = "A fairly good result, work harder next term.";
-                    $remark2 = "Just fair, try more next term.";
-                    $remark3 = "Fair result, work harder next term.";
-                    $principal_remark = "Room for improvement. This is a critical time to engage more intentionally. Parents, your partnership is key—together, we can identify the gaps and guide your child to better outcomes.";
-                } elseif ($score >= 40) {
-                    $grade = "C6";
-                    $grade = "E";
-                    $remark = "Low Pass";
-                    $remark1 = "A fairly good result, work harder next term.";
-                    $remark2 = "Just fair, try more next term.";
-                    $remark3 = "Fair result, work harder next term.";
-                    $principal_remark = "A wake-up call. Academic progress is below expectations. We strongly encourage the parent’s involvement at this point to help redirect energy, build confidence, and renew commitment to learning.";
-                }
-                //  elseif ($score >= 45) {
-                //     $grade = "D7";
-                //     $remark1 = "Fair result, you need to sit up.";
-                //     $remark2 = "Just fair, you need to improve on your performance.";
-                //     $remark3 = "Fair, you need to sit up and work harder.";
-                // } elseif ($score >= 40) {
-                //     $grade = "E8";
-                //     $remark1 = "Fair result, you need to sit up.";
-                //     $remark2 = "Just fair, you need to improve on your performance.";
-                //     $remark3 = "Fair, you need to sit up and work harder.";
-                // }
-                else {
-                    $grade = "F9";
-                    $grade = "F";
-                    $remark = "Fail/Ungraded";
-                    $remark1 = "Poor result, you need to sit up.";
-                    $remark2 = "This result is not encouraging, you need to sit up.";
-                    $remark3 = "Poor, you need to sit up.";
-                    $principal_remark = "Serious concern. The performance calls for urgent intervention. Dear parent, your child needs focused support and encouragement. Let us work together to create a recovery plan and reignite their academic journey.";
-                }
+            // Grading logic for final scores
+            if ($score >= 90) {
+                $grade = "A";
+                $remark = "Outstanding";
+                $remark1 = "A brilliant performance, keep it up.";
+                $remark2 = "An excellent result, keep it up.";
+                $remark3 = "An outstanding performance, keep it up.";
+                $principal_remark = "Exceptional achievement! Your hard work and discipline are commendable.";
+            } elseif ($score >= 80) {
+                $grade = "A";
+                $remark = "Excellent";
+                $remark1 = "Good result, you can do better.";
+                $remark2 = "Good result, work harder next time.";
+                $remark3 = "Good result, you can still improve.";
+                $principal_remark = "Fantastic performance! You're on the right track.";
+            } elseif ($score >= 70) {
+                $grade = "B";
+                $remark = "Very Good";
+                $remark1 = "Good result, you can do better.";
+                $remark2 = "Good result, work harder next time.";
+                $remark3 = "Good result, you can still improve.";
+                $principal_remark = "Great job! There's clear potential here.";
+            } elseif ($score >= 60) {
+                $grade = "C";
+                $remark = "Good";
+                $remark1 = "A fairly good result, work harder next term.";
+                $remark2 = "Just fair, try more next term.";
+                $remark3 = "Fair result, work harder next term.";
+                $principal_remark = "Good effort! A solid foundation is being laid.";
+            } elseif ($score >= 50) {
+                $grade = "D";
+                $remark = "Pass";
+                $remark1 = "A fairly good result, work harder next term.";
+                $remark2 = "Just fair, try more next term.";
+                $remark3 = "Fair result, work harder next term.";
+                $principal_remark = "Room for improvement.";
+            } elseif ($score >= 40) {
+                $grade = "E";
+                $remark = "Low Pass";
+                $remark1 = "A fairly good result, work harder next term.";
+                $remark2 = "Just fair, try more next term.";
+                $remark3 = "Fair result, work harder next term.";
+                $principal_remark = "A wake-up call. Academic progress is below expectations.";
             }
-            $color = "#F5FFEC";
+            
+
+            // Set background color based on score
             if ($score >= 70) {
                 $color = "#F5FFEC";
             } elseif ($score >= 50) {
@@ -1751,40 +1636,25 @@ class Auth
                 $color = "#FFF1EC";
             }
         } else {
+            // Grading logic for non-final exams (CA)
             $max = $this->select14('max', 'ca', 'code', $exam_type);
             $percentage = ($score / $max) * 100;
-            $color = "#F5FFEC";
-            $grade = "A";
-            $remark1 = "A brilliant performance, keep it up.";
-            $remark2 = "An excellent result, keep it up.";
-            $remark3 = "An outstanding performance, keep it up.";
+
             if ($percentage >= 70) {
+                $grade = "A";
+                $remark = "Excellent";
                 $color = "#F5FFEC";
             } elseif ($percentage >= 50) {
+                $grade = "C";
+                $remark = "Fair";
                 $color = "#FFFAEA";
             } else {
-                $color = "#FFF1EC";
                 $grade = "F";
-                $remark1 = "Poor result, you need to sit up.";
-                $remark2 = "This result is not encouraging, you need to sit up.";
-                $remark3 = "Poor, you need to sit up.";
+                $remark = "Poor";
+                $color = "#FFF1EC";
             }
-            // $half = $max / 2;
-            // $grade = "A";
-            // $remark1 = "A brilliant performance, keep it up.";
-            // $remark2 = "An excellent result, keep it up.";
-            // $remark3 = "An outstanding performance, keep it up.";
-            // if ($score < $half) {
-            //     $color = "#f30";
-            //     $grade = "F";
-            //     $remark1 = "Poor result, you need to sit up.";
-            //     $remark2 = "This result is not encouraging, you need to sit up.";
-            //     $remark3 = "Poor, you need to sit up.";
-            // }
         }
-        // $random_number = rand(1, 3);
-        // $x = "remark$random_number";
-        // $remark = $$x;
+
         return [
             "grade" => $grade,
             "color" => $color,

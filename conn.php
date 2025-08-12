@@ -1,6 +1,4 @@
 <?php
-// echo password_hash("Password1234", PASSWORD_DEFAULT);
-// exit;
 error_reporting(0);
 // $env = getenv("ENV");
 // $site_link = getenv("SITE_LINK");
@@ -9,7 +7,7 @@ error_reporting(0);
 // $db_username = getenv("DB_USERNAME");
 // $db_password = '';
 
-$db_database = 'elon';
+$db_database = 'saudatu';
 $db_hostname = 'localhost';
 $db_username = 'root'; // Set your database username here
 $db_password = ''; 
